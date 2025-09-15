@@ -18,7 +18,9 @@ const RegistroPaciente = () => {
     diagnosticos: '',
     alergias: '',
     enfermedades_cronicas: '',
-    notas_adicionales: ''
+    notas_adicionales: '',
+    apikey_callmebot: '' ,// ✅ CAMPO AÑADIDO
+    desea_notificacion: false, // ✅ Nuevo campo
   });
 
   const [departamentos, setDepartamentos] = useState([]);
@@ -88,52 +90,63 @@ const RegistroPaciente = () => {
     setFormulario(nuevoFormulario);
   };
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  try {
-    // Validar DPI
-    if (!/^\d{13}$/.test(formulario.dpi)) {
-      Swal.fire({
-        icon: 'error',
-        title: 'DPI inválido',
-        text: 'El DPI debe contener exactamente 13 dígitos numéricos.',
-      });
-      return;
-    }
+    try {
+      // Validar DPI
+      if (!/^\d{13}$/.test(formulario.dpi)) {
+        Swal.fire({
+          icon: 'error',
+          title: 'DPI inválido',
+          text: 'El DPI debe contener exactamente 13 dígitos numéricos.',
+        });
+        return;
+      }
 
-    // Validar teléfono
-    if (!/^[3-5]\d{7}$/.test(formulario.telefono)) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Teléfono inválido',
-        text: 'El teléfono debe tener 8 dígitos y comenzar con 3, 4 o 5.',
-      });
-      return;
-    }
-
-    await axios.post('http://localhost:3001/api/pacientes/registrar', formulario);
-    Swal.fire('Éxito', 'Paciente registrado correctamente', 'success');
-
-    setFormulario({
-      nombre: '', dpi: '', fecha_nac: '', edad: '', genero: '',
-      direccion: '', area_sector: '', telefono: '', id_departamento: '', id_municipio: '',
-      diagnosticos: '', alergias: '', enfermedades_cronicas: '', notas_adicionales: ''
+      // Validar teléfono
+      if (!/^[3-5]\d{7}$/.test(formulario.telefono)) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Teléfono inválido',
+          text: 'El teléfono debe tener 8 dígitos y comenzar con 3, 4 o 5.',
+        });
+        return;
+      }
+if (formulario.desea_notificacion) {
+  if (!formulario.telefono || !formulario.apikey_callmebot) {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Faltan datos para notificación',
+      text: 'Para enviar notificaciones por WhatsApp, debe completar el número de teléfono y la API Key de CallMeBot.',
     });
-
-    setMunicipios([]);
-    setError('');
-
-  } catch (err) {
-    if (err.response && err.response.status === 409) {
-      Swal.fire('Atención', err.response.data.mensaje, 'warning');
-    } else {
-      console.error(err);
-      setError('Error al registrar paciente.');
-    }
+    return;
   }
-};
+}
 
+      await axios.post('http://localhost:3001/api/pacientes/registrar', formulario);
+      Swal.fire('Éxito', 'Paciente registrado correctamente', 'success');
+
+      setFormulario({
+        nombre: '', dpi: '', fecha_nac: '', edad: '', genero: '',
+        direccion: '', area_sector: '', telefono: '', id_departamento: '', id_municipio: '',
+        diagnosticos: '', alergias: '', enfermedades_cronicas: '', notas_adicionales: '', 
+        desea_notificacion: false,
+        apikey_callmebot: '' // ✅ REINICIO
+      });
+
+      setMunicipios([]);
+      setError('');
+
+    } catch (err) {
+      if (err.response && err.response.status === 409) {
+        Swal.fire('Atención', err.response.data.mensaje, 'warning');
+      } else {
+        console.error(err);
+        setError('Error al registrar paciente.');
+      }
+    }
+  };
 
   return (
     <Container className="mt-4">
@@ -144,49 +157,46 @@ const handleSubmit = async (e) => {
       <Form onSubmit={handleSubmit}>
         <Row>
           <Col md={6}>
- <Form.Group controlId="nombre" className="mb-3">
-  <Form.Label>Nombre completo</Form.Label>
-  <Form.Control
-    type="text"
-    name="nombre"
-    value={formulario.nombre}
-    onChange={(e) => {
-      const valor = e.target.value;
-      // Solo letras (con acentos) y espacios
-      if (/^[a-zA-ZÁÉÍÓÚÜÑáéíóúüñ\s]*$/.test(valor)) {
-        setFormulario({ ...formulario, nombre: valor });
-      }
-    }}
-    placeholder="Ingrese el nombre completo"
-    required
-  />
-  {formulario.nombre && !/^[a-zA-ZÁÉÍÓÚÜÑáéíóúüñ\s]+$/.test(formulario.nombre) && (
-    <small className="text-danger">El nombre solo debe contener letras.</small>
-  )}
-</Form.Group>
+            <Form.Group controlId="nombre" className="mb-3">
+              <Form.Label>Nombre completo</Form.Label>
+              <Form.Control
+                type="text"
+                name="nombre"
+                value={formulario.nombre}
+                onChange={(e) => {
+                  const valor = e.target.value;
+                  if (/^[a-zA-ZÁÉÍÓÚÜÑáéíóúüñ\s]*$/.test(valor)) {
+                    setFormulario({ ...formulario, nombre: valor });
+                  }
+                }}
+                placeholder="Ingrese el nombre completo"
+                required
+              />
+              {formulario.nombre && !/^[a-zA-ZÁÉÍÓÚÜÑáéíóúüñ\s]+$/.test(formulario.nombre) && (
+                <small className="text-danger">El nombre solo debe contener letras.</small>
+              )}
+            </Form.Group>
 
-
-<Form.Group controlId="dpi" className="mb-3">
-  <Form.Label>DPI</Form.Label>
-  <Form.Control
-    type="text"
-    name="dpi"
-    value={formulario.dpi}
-    onChange={(e) => {
-      const valor = e.target.value;
-      if (/^\d{0,13}$/.test(valor)) {
-        setFormulario({ ...formulario, dpi: valor });
-      }
-    }}
-    maxLength={13}
-    placeholder="Ingrese el DPI (13 dígitos)"
-    required
-  />
-  {formulario.dpi && formulario.dpi.length !== 13 && (
-    <small className="text-danger">El DPI debe tener exactamente 13 dígitos.</small>
-  )}
-</Form.Group>
-
+            <Form.Group controlId="dpi" className="mb-3">
+              <Form.Label>DPI</Form.Label>
+              <Form.Control
+                type="text"
+                name="dpi"
+                value={formulario.dpi}
+                onChange={(e) => {
+                  const valor = e.target.value;
+                  if (/^\d{0,13}$/.test(valor)) {
+                    setFormulario({ ...formulario, dpi: valor });
+                  }
+                }}
+                maxLength={13}
+                placeholder="Ingrese el DPI (13 dígitos)"
+                required
+              />
+              {formulario.dpi && formulario.dpi.length !== 13 && (
+                <small className="text-danger">El DPI debe tener exactamente 13 dígitos.</small>
+              )}
+            </Form.Group>
 
             <Form.Group className="mb-3">
               <Form.Label>Fecha de nacimiento</Form.Label>
@@ -208,30 +218,63 @@ const handleSubmit = async (e) => {
               </Form.Select>
             </Form.Group>
 
-<Form.Group controlId="telefono" className="mb-3">
-  <Form.Label>Teléfono</Form.Label>
-  <Form.Control
-    type="text"
-    name="telefono"
-    value={formulario.telefono}
+            <Form.Group controlId="telefono" className="mb-3">
+              <Form.Label>Teléfono</Form.Label>
+              <Form.Control
+                type="text"
+                name="telefono"
+                value={formulario.telefono}
+                onChange={(e) => {
+                  const valor = e.target.value.replace(/\D/g, '');
+                  if (valor.length <= 8) {
+                    setFormulario({ ...formulario, telefono: valor });
+                  }
+                }}
+                maxLength={8}
+                placeholder="Ingrese número de teléfono (8 dígitos)"
+                required
+              />
+              {formulario.telefono &&
+                (!/^[3-5]\d{7}$/.test(formulario.telefono)) && (
+                  <small className="text-danger">
+                    El teléfono debe tener 8 dígitos y comenzar con 3, 4 o 5.
+                  </small>
+                )}
+            </Form.Group>
+
+            <Form.Group controlId="desea_notificacion" className="mb-3">
+  <Form.Check
+    type="checkbox"
+    label="¿Desea recibir notificaciones por WhatsApp?"
+    checked={formulario.desea_notificacion}
     onChange={(e) => {
-      const valor = e.target.value.replace(/\D/g, ''); // Eliminar caracteres no numéricos
-      if (valor.length <= 8) {
-        setFormulario({ ...formulario, telefono: valor });
-      }
+      const desea = e.target.checked;
+      setFormulario(prev => ({
+        ...prev,
+        desea_notificacion: desea,
+        apikey_callmebot: desea ? prev.apikey_callmebot : '' // Limpia la API key si se desactiva
+      }));
     }}
-    maxLength={8}
-    placeholder="Ingrese número de teléfono (8 dígitos)"
-    required
   />
-  {formulario.telefono &&
-    (!/^[3-5]\d{7}$/.test(formulario.telefono)) && (
-      <small className="text-danger">
-        El teléfono debe tener 8 dígitos y comenzar con 3, 4 o 5.
-      </small>
-    )}
 </Form.Group>
 
+
+{formulario.desea_notificacion && (
+  <Form.Group controlId="apikey_callmebot" className="mb-3">
+    <Form.Label>API Key de CallMeBot</Form.Label>
+    <Form.Control
+      type="text"
+      name="apikey_callmebot"
+      value={formulario.apikey_callmebot}
+      onChange={handleChange}
+      placeholder="Ej: 123456"
+      required={formulario.desea_notificacion}
+    />
+    <Form.Text className="text-muted">
+      El paciente debe enviar <b>"Hola"</b> al <b>+34 644 87 21 57</b> por WhatsApp para obtener su API Key.
+    </Form.Text>
+  </Form.Group>
+)}
 
 
             <Form.Group className="mb-3">

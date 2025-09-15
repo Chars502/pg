@@ -1,4 +1,6 @@
 const pool = require('../db/connection');
+const moment = require('moment-timezone');
+const zonaHoraria = 'America/Guatemala';
 
 // ✅ Calcular la siguiente dosis
 const calcularDosisProxima = (actual) => {
@@ -100,13 +102,14 @@ const registrarVacunacion = async (req, res) => {
 
       const ultimaFecha = ultima[0]?.fecha_proxima;
       const requiereProxima = vacuna.requiere_proxima_dosis === 1;
-      if (requiereProxima && ultimaFecha) {
-        const hoy = new Date(fecha_aplicacion);
-        const proximaFecha = new Date(ultimaFecha);
-        if (hoy < proximaFecha) {
-          return res.status(400).json({ mensaje: `No se puede aplicar esta dosis antes del ${proximaFecha.toISOString().split('T')[0]}.` });
-        }
-      }
+if (requiereProxima && ultimaFecha) {
+  const hoy = moment.tz(fecha_aplicacion, zonaHoraria).toDate();
+  const proximaFecha = moment.tz(ultimaFecha, zonaHoraria).toDate();
+  if (hoy < proximaFecha) {
+    return res.status(400).json({ mensaje: `No se puede aplicar esta dosis antes del ${proximaFecha.toISOString().split('T')[0]}.` });
+  }
+}
+
     }
 
     const dosis_proxima = calcularDosisProxima(dosis);

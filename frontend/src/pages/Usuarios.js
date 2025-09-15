@@ -44,7 +44,7 @@ const Usuarios = () => {
 
   const obtenerRoles = async () => {
     try {
-      const respuesta = await axios.get('http://localhost:3001/api/roles', {
+      const respuesta = await axios.get('http://localhost:3001/api/usuarios/roles', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setRoles(respuesta.data);

@@ -62,9 +62,9 @@ const Reportes = () => {
       };
 
       const [resFecha, resDosis, resSector] = await Promise.all([
-        axios.get('http://localhost:3001/api/vacunas-por-fecha?agrupacion=mensual', { params }),
-        axios.get('http://localhost:3001/api/dosis-por-vacuna', { params }),
-        axios.get('http://localhost:3001/api/vacunados-por-sector', { params })
+        axios.get('http://localhost:3001/api/reportes/vacunas-por-fecha?agrupacion=mensual', { params }),
+        axios.get('http://localhost:3001/api/reportes/dosis-por-vacuna', { params }),
+        axios.get('http://localhost:3001/api/reportes/vacunados-por-sector', { params })
       ]);
 
       setVacunasPorFecha(resFecha.data);

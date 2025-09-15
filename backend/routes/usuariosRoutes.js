@@ -10,19 +10,18 @@ const {
 } = require('../controllers/usuarioController');
 
 // Obtener todos los usuarios
-router.get('/usuarios', verificarToken, obtenerUsuarios);
+router.get('/', verificarToken, obtenerUsuarios);
 
 // Crear nuevo usuario
-router.post('/usuarios', verificarToken, crearUsuario);
+router.post('/', verificarToken, crearUsuario);
 
 // Cambiar estado
-router.put('/usuarios/:id/estado', verificarToken, actualizarEstadoUsuario);
+router.put('/:id/estado', verificarToken, actualizarEstadoUsuario);
 
 // Obtener roles
 router.get('/roles', verificarToken, obtenerRoles);
 
 //Actualizar datos de usuario
-router.put('/usuarios/:id', verificarToken,  actualizarUsuario);
-
+router.put('/:id', verificarToken, actualizarUsuario);
 
 module.exports = router;

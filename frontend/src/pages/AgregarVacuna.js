@@ -62,7 +62,7 @@ const AgregarVacuna = () => {
         );
         Swal.fire('Actualizado', 'Vacuna actualizada correctamente', 'success');
       } else {
-        await axios.post('http://localhost:3001/api/vacunas/vacunas', nuevaVacuna, {
+        await axios.post('http://localhost:3001/api/vacunas', nuevaVacuna, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },

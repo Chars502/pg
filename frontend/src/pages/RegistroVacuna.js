@@ -3,7 +3,7 @@ import axios from 'axios';
 import { Form, Button, Container, Row, Col, Alert } from 'react-bootstrap';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../auth/AuthContext';
-
+import moment from 'moment-timezone'; // al inicio del archivo
 const RegistroVacuna = () => {
   const { usuario } = useContext(AuthContext);
   const [todosPacientes, setTodosPacientes] = useState([]);
@@ -20,11 +20,13 @@ const RegistroVacuna = () => {
   const [busquedaPaciente, setBusquedaPaciente] = useState('');
   const [busquedaVacuna, setBusquedaVacuna] = useState('');
 
+  const fechaHoyGuatemala = moment().tz('America/Guatemala').format('YYYY-MM-DD');
+
   const [formulario, setFormulario] = useState({
     id_pacientes: '',
     id_vacunas: '',
     dosis: '',
-    fecha_aplicacion: new Date().toISOString().split('T')[0],
+    fecha_aplicacion: fechaHoyGuatemala,
     fecha_proxima: '',
     lugar_vacunacion: 'Puesto de Salud',
     observaciones: '',
@@ -184,7 +186,7 @@ const RegistroVacuna = () => {
       id_pacientes: '',
       id_vacunas: '',
       dosis: '',
-      fecha_aplicacion: new Date().toISOString().split('T')[0],
+      fecha_aplicacion: fechaHoyGuatemala,
       fecha_proxima: '',
       lugar_vacunacion: 'Puesto de Salud',
       observaciones: '',
