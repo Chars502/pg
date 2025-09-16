@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Container, Row, Col, Form, Button, Table } from 'react-bootstrap';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, CartesianGrid } from 'recharts';
-
+const API_URL = process.env.REACT_APP_BACKEND_URL ;
 const Reportes = () => {
   const [datos, setDatos] = useState([]);
   const [vacunas, setVacunas] = useState([]);
@@ -30,8 +30,8 @@ const Reportes = () => {
   const cargarFiltros = async () => {
     try {
       const [vacs, sects] = await Promise.all([
-        axios.get('http://localhost:3001/api/vacunas'),
-        axios.get('http://localhost:3001/api/reportes/sectores')
+        axios.get(`${API_URL}/api/vacunas`),
+        axios.get(`${API_URL}/api/reportes/sectores`)
       ]);
       setVacunas(vacs.data);
       setSectores(sects.data);
@@ -46,7 +46,7 @@ const Reportes = () => {
         ...filtros,
         vacuna: filtros.vacuna.join(',')
       };
-      const res = await axios.get('http://localhost:3001/api/reportes', { params });
+      const res = await axios.get(`${API_URL}/api/reportes`, { params });
       setDatos(res.data);
       setPaginaActual(1);
     } catch (err) {
@@ -62,9 +62,9 @@ const Reportes = () => {
       };
 
       const [resFecha, resDosis, resSector] = await Promise.all([
-        axios.get('http://localhost:3001/api/reportes/vacunas-por-fecha?agrupacion=mensual', { params }),
-        axios.get('http://localhost:3001/api/reportes/dosis-por-vacuna', { params }),
-        axios.get('http://localhost:3001/api/reportes/vacunados-por-sector', { params })
+        axios.get(`${API_URL}/api/reportes/vacunas-por-fecha?agrupacion=mensual`, { params }),
+        axios.get(`${API_URL}/api/reportes/dosis-por-vacuna`, { params }),
+        axios.get(`${API_URL}/api/reportes/vacunados-por-sector`, { params })
       ]);
 
       setVacunasPorFecha(resFecha.data);
@@ -90,11 +90,11 @@ const Reportes = () => {
   };
 
   const exportarPDF = () => {
-    window.open('http://localhost:3001/api/reportes/exportar/pdf', '_blank');
+    window.open(`${API_URL}/api/reportes/exportar/pdf`, '_blank');
   };
 
   const exportarExcel = () => {
-    window.open('http://localhost:3001/api/reportes/exportar/excel', '_blank');
+    window.open(`${API_URL}/api/reportes/exportar/excel`, '_blank');
   };
 
   const aplicarFiltros = () => {

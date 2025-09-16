@@ -3,7 +3,7 @@ import { AuthContext } from '../auth/AuthContext';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import 'bootstrap/dist/css/bootstrap.min.css';
-
+const API_URL = process.env.REACT_APP_BACKEND_URL ;
 const Usuarios = () => {
   const { usuario, token } = useContext(AuthContext);
   const [usuarios, setUsuarios] = useState([]);
@@ -33,7 +33,7 @@ const Usuarios = () => {
 
   const obtenerUsuarios = async () => {
     try {
-      const respuesta = await axios.get('http://localhost:3001/api/usuarios', {
+      const respuesta = await axios.get(`${API_URL}/api/usuarios`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setUsuarios(respuesta.data);
@@ -44,7 +44,7 @@ const Usuarios = () => {
 
   const obtenerRoles = async () => {
     try {
-      const respuesta = await axios.get('http://localhost:3001/api/usuarios/roles', {
+      const respuesta = await axios.get(`${API_URL}/api/usuarios/roles`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setRoles(respuesta.data);
@@ -67,7 +67,7 @@ const Usuarios = () => {
     if (confirmacion.isConfirmed) {
       try {
         await axios.put(
-          `http://localhost:3001/api/usuarios/${id_usuario}/estado`,
+          `${API_URL}/api/usuarios/${id_usuario}/estado`,
           { estado: nuevoEstado },
           { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -99,7 +99,7 @@ const Usuarios = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:3001/api/usuarios', nuevoUsuario, {
+      await axios.post(`${API_URL}/api/usuarios`, nuevoUsuario, {
         headers: { Authorization: `Bearer ${token}` },
       });
       Swal.fire('Usuario creado', 'El usuario ha sido registrado exitosamente', 'success');
@@ -137,7 +137,7 @@ const Usuarios = () => {
 
   const guardarCambios = async () => {
     try {
-      await axios.put(`http://localhost:3001/api/usuarios/${editandoUsuario.id_usuario}`, editandoUsuario, {
+      await axios.put(`${API_URL}/api/usuarios/${editandoUsuario.id_usuario}`, editandoUsuario, {
         headers: { Authorization: `Bearer ${token}` },
       });
       Swal.fire('Usuario actualizado', 'Los cambios se han guardado correctamente', 'success');

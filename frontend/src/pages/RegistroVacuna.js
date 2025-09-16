@@ -4,6 +4,7 @@ import { Form, Button, Container, Row, Col, Alert } from 'react-bootstrap';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../auth/AuthContext';
 import moment from 'moment-timezone'; // al inicio del archivo
+const API_URL = process.env.REACT_APP_BACKEND_URL ;
 const RegistroVacuna = () => {
   const { usuario } = useContext(AuthContext);
   const [todosPacientes, setTodosPacientes] = useState([]);
@@ -38,8 +39,8 @@ const RegistroVacuna = () => {
     const fetchData = async () => {
       try {
         const [pacRes, vacRes] = await Promise.all([
-          axios.get('http://localhost:3001/api/pacientes'),
-          axios.get('http://localhost:3001/api/vacunas')
+          axios.get(`${API_URL}/api/pacientes`),
+          axios.get(`${API_URL}/api/vacunas`)
         ]);
         setTodosPacientes(pacRes.data);
         setTodosVacunas(vacRes.data);
@@ -95,7 +96,7 @@ const RegistroVacuna = () => {
     if (!id_pacientes || !id_vacunas) return;
 
     try {
-      const res = await axios.get(`http://localhost:3001/api/vacunacion/dosis/${id_pacientes}/${id_vacunas}`);
+      const res = await axios.get(`${API_URL}/api/vacunacion/dosis/${id_pacientes}/${id_vacunas}`);
       const { cantidad_dosis, dosis_aplicadas, ultima_fecha_proxima } = res.data;
 
       setDosisAplicadas(dosis_aplicadas || []);
@@ -166,7 +167,7 @@ const RegistroVacuna = () => {
   }
 
   try {
-    await axios.post('http://localhost:3001/api/vacunacion/registrar', {
+    await axios.post(`${API_URL}/api/vacunacion/registrar`, {
       ...formulario,
       id_usuario: usuario.id_usuario
     });

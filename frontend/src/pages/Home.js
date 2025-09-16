@@ -1,6 +1,6 @@
 import React from 'react';
 import logo from '../assets/mspas-logo.jpg';
-
+const API_URL = process.env.REACT_APP_BACKEND_URL ;
 const Home = () => {
   return (
     <div className="container d-flex flex-column align-items-center justify-content-center min-vh-100 bg-light p-4 rounded shadow-lg">

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Form, Button, Container, Row, Col, Alert } from 'react-bootstrap';
 import Swal from 'sweetalert2';
-
+const API_URL = process.env.REACT_APP_BACKEND_URL ;
 const RegistroPaciente = () => {
   const [formulario, setFormulario] = useState({
     nombre: '',
@@ -43,7 +43,7 @@ const RegistroPaciente = () => {
 
   const obtenerDepartamentos = async () => {
     try {
-      const res = await axios.get('http://localhost:3001/api/pacientes/departamentos');
+      const res = await axios.get(`${API_URL}/api/pacientes/departamentos`);
       setDepartamentos(res.data);
     } catch (error) {
       console.error('Error al cargar departamentos', error);
@@ -52,7 +52,7 @@ const RegistroPaciente = () => {
 
   const obtenerMunicipios = async (id) => {
     try {
-      const res = await axios.get(`http://localhost:3001/api/pacientes/municipios/${id}`);
+      const res = await axios.get(`${API_URL}/api/pacientes/municipios/${id}`);
       setMunicipios(res.data);
     } catch (error) {
       console.error('Error al cargar municipios', error);
@@ -61,7 +61,7 @@ const RegistroPaciente = () => {
 
   const obtenerAreasSectores = async () => {
     try {
-      const res = await axios.get('http://localhost:3001/api/pacientes/areas-sectores');
+      const res = await axios.get(`${API_URL}/api/pacientes/areas-sectores`);
       setSugerenciasArea(res.data.map(area => area.area_sector));
     } catch (error) {
       console.error('Error al cargar áreas/sectores', error);
@@ -124,7 +124,7 @@ if (formulario.desea_notificacion) {
   }
 }
 
-      await axios.post('http://localhost:3001/api/pacientes/registrar', formulario);
+      await axios.post(`${API_URL}/api/pacientes/registrar`, formulario);
       Swal.fire('Éxito', 'Paciente registrado correctamente', 'success');
 
       setFormulario({

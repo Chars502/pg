@@ -7,7 +7,7 @@ import bootstrap5Plugin from '@fullcalendar/bootstrap5';
 import '@fullcalendar/core/locales/es';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../styles/Calendario.css';
-
+const API_URL = process.env.REACT_APP_BACKEND_URL ;
 const CalendarioProximasDosis = () => {
   const [eventos, setEventos] = useState([]);
   const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
@@ -16,7 +16,7 @@ const CalendarioProximasDosis = () => {
   useEffect(() => {
     const cargarEventos = async () => {
       try {
-        const res = await axios.get('http://localhost:3001/api/vacunacion/proximas');
+        const res = await axios.get(`${API_URL}/api/vacunacion/proximas`);
         const eventosFormateados = res.data.map((registro) => ({
           title: registro.aplicada
             ? `~~${registro.nombre} - ${registro.vacuna}~~` // ✅ Nombre tachado si ya se aplicó

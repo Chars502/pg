@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Form, Button, Table, Container, Card, Row, Col } from 'react-bootstrap';
 import Swal from 'sweetalert2';
-
+const API_URL = process.env.REACT_APP_BACKEND_URL ;
 const AgregarVacuna = () => {
   const [vacunas, setVacunas] = useState([]);
   const [idVacuna, setIdVacuna] = useState(null);
@@ -21,7 +21,7 @@ const AgregarVacuna = () => {
 
   const cargarVacunas = async () => {
     try {
-      const res = await axios.get('http://localhost:3001/api/vacunas');
+      const res = await axios.get(`${API_URL}/api/vacunas`);
       setVacunas(res.data);
     } catch (error) {
       console.error('Error al cargar vacunas', error);
@@ -52,7 +52,7 @@ const AgregarVacuna = () => {
     try {
       if (modoEdicion) {
         await axios.put(
-          `http://localhost:3001/api/vacunas/${idVacuna}`,
+          `${API_URL}/api/vacunas/${idVacuna}`,
           nuevaVacuna,
           {
             headers: {
@@ -62,7 +62,7 @@ const AgregarVacuna = () => {
         );
         Swal.fire('Actualizado', 'Vacuna actualizada correctamente', 'success');
       } else {
-        await axios.post('http://localhost:3001/api/vacunas', nuevaVacuna, {
+        await axios.post(`${API_URL}/api/vacunas`, nuevaVacuna, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },

@@ -14,7 +14,7 @@ import {
 } from "react-bootstrap";
 import { FaUser, FaLock } from "react-icons/fa";
 import mspasLogo from "../assets/mspas-logo.jpg"; // ✅ Ajusta la ruta si tu logo está en otra carpeta
-
+const API_URL = process.env.REACT_APP_BACKEND_URL ;
 export default function Login() {
   const [correo, setCorreo] = useState("");
   const [contrasena, setContrasena] = useState("");
@@ -27,7 +27,7 @@ export default function Login() {
     setError(null);
 
     try {
-      const response = await axios.post("http://localhost:3001/api/auth/login", {
+      const response = await axios.post(`${API_URL}/api/auth/login`, {
         correo,
         contrasena,
       });

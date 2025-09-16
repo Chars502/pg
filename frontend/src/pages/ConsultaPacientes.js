@@ -3,7 +3,7 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 import { Table, Container, Form, Alert, Modal, Button } from 'react-bootstrap';
 import "../components/Menu.css";
-
+const API_URL = process.env.REACT_APP_BACKEND_URL ;
 const ConsultaPacientes = () => {
   const [criterio, setCriterio] = useState('');
   const [datos, setDatos] = useState([]);
@@ -29,7 +29,7 @@ const ConsultaPacientes = () => {
 
   const buscarPaciente = async () => {
     try {
-      const res = await axios.get(`http://localhost:3001/api/pacientes/historial/${criterio}`);
+      const res = await axios.get(`${API_URL}/api/pacientes/historial/${criterio}`);
       setDatos(res.data);
       setPacienteEditado(res.data[0]);
       setError('');
@@ -84,7 +84,7 @@ const ConsultaPacientes = () => {
 
     if (valor.length >= 2) {
       try {
-        const res = await axios.get(`http://localhost:3001/api/pacientes/sugerencias/${valor}`);
+        const res = await axios.get(`${API_URL}/api/pacientes/sugerencias/${valor}`);
         setSugerencias(res.data);
       } catch (error) {
         console.error('Error al buscar sugerencias:', error);
@@ -111,7 +111,7 @@ const ConsultaPacientes = () => {
     }
 
     try {
-      await axios.put(`http://localhost:3001/api/pacientes/${pacienteEditado.dpi}`, pacienteEditado);
+      await axios.put(`${API_URL}/api/pacientes/${pacienteEditado.dpi}`, pacienteEditado);
       setMostrarEditar(false);
       Swal.fire({
         icon: 'success',
