@@ -271,7 +271,7 @@ if (formulario.desea_notificacion) {
       required={formulario.desea_notificacion}
     />
     <Form.Text className="text-muted">
-      El paciente debe enviar <b>"Hola"</b> al <b>+34 644 87 21 57</b> por WhatsApp para obtener su API Key.
+      El paciente debe enviar <b>"I allow callmebot to send me messages"</b> al <b>+34 644 87 21 57</b> por WhatsApp para obtener su API Key.
     </Form.Text>
   </Form.Group>
 )}
